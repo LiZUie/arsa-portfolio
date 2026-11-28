@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#0F172A" />
+  <rect x="36" y="32" width="888" height="476" rx="18" fill="#131C31" stroke="#24314D" stroke-width="2" />
+  <circle cx="72" cy="68" r="7" fill="#475569" />
+  <circle cx="96" cy="68" r="7" fill="#475569" />
+  <circle cx="120" cy="68" r="7" fill="#475569" />
+  <text x="150" y="73" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">aws-bedrock-cloudops-agent — lambda runtime</text>
+  <rect x="64" y="108" width="260" height="122" rx="12" fill="#0B1222" stroke="#23324F" />
+  <text x="86" y="140" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">MODEL ENGINE</text>
+  <text x="86" y="176" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">Bedrock Nova Micro</text>
+  <text x="86" y="206" fill="#34D399" font-family="ui-monospace, monospace" font-size="13">Serverless · Zero CI/CD</text>
+  <rect x="350" y="108" width="260" height="122" rx="12" fill="#0B1222" stroke="#23324F" />
+  <text x="372" y="140" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">FINOPS AUDIT</text>
+  <text x="372" y="176" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">Regional Cost Est.</text>
+  <text x="372" y="206" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="13">ap-southeast-3 / us-east-1</text>
+  <rect x="636" y="108" width="260" height="122" rx="12" fill="#0B1222" stroke="#23324F" />
+  <text x="658" y="140" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">DEVSECOPS CHECK</text>
+  <text x="658" y="176" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">6 CIS Pillars</text>
+  <text x="658" y="206" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="13">Auto-remediation &lt; 3s</text>
+  <rect x="64" y="256" width="832" height="218" rx="12" fill="#080D1A" stroke="#1E293B" />
+  <text x="88" y="294" fill="#34D399" font-family="ui-monospace, monospace" font-size="15">$ invoke lambda --prompt &quot;Provision private VPC + S3 encrypted bucket&quot;</text>
+  <text x="88" y="330" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="14">[1/3] Terraform HCL generated (main.tf, variables.tf, outputs.tf)</text>
+  <text x="88" y="364" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="14">[2/3] FinOps breakdown calculated across NAT Gateway &amp; S3 tiers</text>
+  <text x="88" y="398" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="14">[3/3] CIS hardening enforced: block_public_acls = true, kms_key = enabled</text>
+  <rect x="88" y="422" width="168" height="28" rx="6" fill="#1E293B" />
+  <text x="104" y="441" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="13">terraform.plan: PASS</text>
+</svg>
