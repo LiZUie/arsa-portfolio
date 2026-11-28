@@ -17,7 +17,8 @@ describe("Arsa Portfolio Data & Setup", () => {
     expect(TECH_STACK.frontend).toHaveLength(4);
     expect(TECH_STACK.backend).toHaveLength(5);
     expect(TECH_STACK.backend.some((t) => t.name === "Laravel")).toBe(true);
-    expect(TECH_STACK.cloud).toHaveLength(4);
+    expect(TECH_STACK.cloud).toHaveLength(5);
+    expect(TECH_STACK.cloud.some((t) => t.name === "Docker")).toBe(true);
     expect(PROJECTS).toHaveLength(3);
     expect(PORTFOLIO_PROFILE.fullName).toBe("Muhammad Arsa Faturrahman Saleh");
     expect(CERTIFICATIONS.every((c) => !(c.assetPath ?? "").toLowerCase().includes("cv"))).toBe(true);

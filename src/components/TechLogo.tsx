@@ -132,5 +132,12 @@ export function TechLogo({ logo }: { logo: TechLogoKey }) {
           <path d="M7 22v-4M12 24v-8M17 22v-5M22 25V12M27 22v-5M32 24v-8M36 22v-4" stroke="#049FD9" strokeWidth="2.6" strokeLinecap="round" />
         </svg>
       );
+    case "docker":
+      return (
+        <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true">
+          <path d="M12 19h4v4h-4v-4Zm5 0h4v4h-4v-4Zm5 0h4v4h-4v-4Zm-5-5h4v4h-4v-4Zm5 0h4v4h-4v-4Zm5 5h3.5c.8 0 1.4.4 1.8 1 .8-.3 1.7-.2 2.4.2-.3 1.1-1 2-2.1 2.4-1.2 4.9-4.7 8.4-11.2 8.4-6.9 0-11.4-3.7-11.4-10.3 0-1 .7-1.7 1.7-1.7h23.3" stroke="#2496ED" strokeWidth="1.9" strokeLinejoin="round" fill="rgba(36,150,237,0.12)" />
+          <circle cx="13.5" cy="27" r="1.1" fill="#2496ED" />
+        </svg>
+      );
   }
 }

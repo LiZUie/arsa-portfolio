@@ -535,8 +535,8 @@ export function PortfolioShell() {
                 items: TECH_STACK.backend,
               },
               {
-                title: "Cloud & Networking",
-                desc: "Ekosistem multi-cloud, arsitektur VPC, serta dasar jaringan & keamanan Cisco.",
+                title: "Cloud, Container & Networking",
+                desc: "Ekosistem multi-cloud, kontainerisasi Docker, arsitektur VPC, serta jaringan Cisco.",
                 items: TECH_STACK.cloud,
               },
             ].map((group, groupIdx) => (

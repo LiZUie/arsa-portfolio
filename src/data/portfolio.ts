@@ -38,7 +38,8 @@ export type TechLogoKey =
   | "aws"
   | "gcp"
   | "huawei"
-  | "cisco";
+  | "cisco"
+  | "docker";
 
 export interface TechItem {
   name: string;
@@ -276,6 +277,7 @@ export const TECH_STACK = {
     { name: "AWS", logo: "aws", role: "Lambda, Bedrock, VPC & IAM" },
     { name: "Google Cloud", logo: "gcp", role: "Compute, VPC & Fundamentals" },
     { name: "Huawei Cloud", logo: "huawei", role: "Cloud Service, AI & Big Data" },
+    { name: "Docker", logo: "docker", role: "Containerization & Compose" },
     { name: "Cisco Networking", logo: "cisco", role: "CCNA Routing & Firewall" },
   ] satisfies TechItem[],
 };
@@ -361,8 +363,8 @@ export function replyToVisitorQuestion(rawInput: string): string {
   ) {
     return `Ada ${PROJECTS.length} proyek utama di portofolio ini: Visit Bantul Portal (Next.js + Leaflet), Lizui Coffee POS (Next.js + SQLite), dan Serverless CloudOps Agent (AWS Lambda + Amazon Bedrock Nova Micro).`;
   }
-  if (q.includes("stack") || q.includes("skill") || q.includes("bahasa") || q.includes("teknologi") || q.includes("laravel")) {
-    return "Tech stack Arsa terbagi tiga: Frontend (React, Next.js, TypeScript, Tailwind CSS), Backend (Laravel, Node.js, SQLite, MySQL, Python), serta Cloud & Networking (AWS, Google Cloud, Huawei Cloud, dan Cisco Networking).";
+  if (q.includes("stack") || q.includes("skill") || q.includes("bahasa") || q.includes("teknologi") || q.includes("laravel") || q.includes("docker")) {
+    return "Tech stack Arsa terbagi tiga: Frontend (React, Next.js, TypeScript, Tailwind CSS), Backend (Laravel, Node.js, SQLite, MySQL, Python), serta Cloud, Container & Networking (AWS, Google Cloud, Huawei Cloud, Docker, dan Cisco Networking).";
   }
   if (q.includes("cv") || q.includes("kontak") || q.includes("contact") || q.includes("linkedin") || q.includes("github")) {
     return "Portofolio ini masih dalam tahap setup awal sehingga file CV belum dilampirkan. Kamu bisa mengecek GitHub @LiZUie atau LinkedIn linkedin.com/in/muh-arsa, serta mencoba formulir kontak di bagian bawah.";
