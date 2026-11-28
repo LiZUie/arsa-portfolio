@@ -189,15 +189,26 @@ export function ProjectModal({ project, onClose }: { project: ProjectItem; onClo
         ))}
       </div>
 
-      <div style={{ display: "flex", justifyContent: "flex-end" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "flex-end" }}>
         <a
           href={project.repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="ap-btn-primary"
+          className={project.liveUrl ? "ap-btn-outline" : "ap-btn-primary"}
         >
           Buka Repository GitHub <ExternalLink size={16} />
         </a>
+        {project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ap-btn-primary"
+          >
+            {project.liveLabel === "READ ARTICLE" ? "Baca Artikel Dev.to" : "Buka Live Website"}{" "}
+            <ExternalLink size={16} />
+          </a>
+        ) : null}
       </div>
     </ModalFrame>
   );

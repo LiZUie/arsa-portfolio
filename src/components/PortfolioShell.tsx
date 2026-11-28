@@ -257,6 +257,17 @@ export function PortfolioShell() {
                       <path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM2.8 9.8h4.36V21H2.8V9.8Zm7.1 0h4.18v1.53h.06c.58-1.1 2-2.26 4.12-2.26 4.41 0 5.22 2.9 5.22 6.67V21h-4.35v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46V21H9.9V9.8Z" />
                     </svg>
                   </a>
+                  <a
+                    href={PORTFOLIO_PROFILE.devtoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ap-icon-btn ap-mono"
+                    aria-label="Dev.to Arsa"
+                    title="Dev.to (dev.to/lizui)"
+                    style={{ fontSize: "0.7rem", fontWeight: 800, letterSpacing: "-0.03em" }}
+                  >
+                    DEV
+                  </a>
                   <a href="#contacts" className="ap-icon-btn" aria-label="Formulir Kontak">
                     <Mail size={18} />
                   </a>
@@ -589,62 +600,91 @@ export function PortfolioShell() {
             </div>
 
             <div className="ap-projects-grid">
-              {PROJECTS.map((project) => (
-                <article
-                  key={project.id}
-                  className="ap-card"
-                  style={{ overflow: "hidden", display: "flex", flexDirection: "column" }}
-                >
-                  <div style={{ position: "relative", aspectRatio: "16 / 10", borderBottom: "1px solid var(--ap-border)" }}>
-                    <Image
-                      src={project.imagePath}
-                      alt={project.title}
-                      fill
-                      style={{ objectFit: "cover" }}
-                    />
-                  </div>
+              {PROJECTS.map((project) => {
+                const primaryHref = project.liveUrl ?? project.repoUrl;
+                return (
+                  <article
+                    key={project.id}
+                    className="ap-card"
+                    style={{ overflow: "hidden", display: "flex", flexDirection: "column" }}
+                  >
+                    <a
+                      href={primaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Buka ${project.title}`}
+                      style={{
+                        position: "relative",
+                        aspectRatio: "16 / 10",
+                        borderBottom: "1px solid var(--ap-border)",
+                        display: "block",
+                        overflow: "hidden",
+                      }}
+                    >
+                      <Image
+                        src={project.imagePath}
+                        alt={project.title}
+                        fill
+                        style={{ objectFit: "cover" }}
+                      />
+                    </a>
 
-                  <div style={{ padding: "22px", display: "grid", gap: "12px", flex: 1 }}>
-                    <div>
-                      <h3 style={{ fontSize: "1.18rem", fontWeight: 800 }}>{project.title}</h3>
-                      <p style={{ fontSize: "0.82rem", color: "var(--ap-ink-muted)", fontWeight: 600 }}>
-                        {project.subtitle}
-                      </p>
+                    <div style={{ padding: "22px", display: "grid", gap: "12px", flex: 1 }}>
+                      <div>
+                        <h3 style={{ fontSize: "1.18rem", fontWeight: 800 }}>
+                          <a href={primaryHref} target="_blank" rel="noopener noreferrer">
+                            {project.title}
+                          </a>
+                        </h3>
+                        <p style={{ fontSize: "0.82rem", color: "var(--ap-ink-muted)", fontWeight: 600 }}>
+                          {project.subtitle}
+                        </p>
+                      </div>
+
+                      <p style={{ fontSize: "0.9rem", color: "var(--ap-ink-muted)" }}>{project.summary}</p>
+
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "auto" }}>
+                        {project.tags.map((tag) => (
+                          <span key={tag} className="ap-tag ap-mono">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", paddingTop: "6px" }}>
+                        <a
+                          href={primaryHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ap-btn-primary"
+                          style={{
+                            flex: 1,
+                            minHeight: "42px",
+                            borderRadius: "10px",
+                            fontSize: "0.82rem",
+                            padding: "8px 14px",
+                          }}
+                        >
+                          {project.liveLabel ?? (project.liveUrl ? "OPEN LIVE" : "OPEN REPO")} <ExternalLink size={15} />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setActiveProject(project)}
+                          className="ap-btn-outline"
+                          style={{
+                            minHeight: "42px",
+                            borderRadius: "10px",
+                            fontSize: "0.82rem",
+                            padding: "8px 14px",
+                          }}
+                        >
+                          DETAILS
+                        </button>
+                      </div>
                     </div>
-
-                    <p style={{ fontSize: "0.9rem", color: "var(--ap-ink-muted)" }}>{project.summary}</p>
-
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "auto" }}>
-                      {project.tags.map((tag) => (
-                        <span key={tag} className="ap-tag ap-mono">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "8px", paddingTop: "6px" }}>
-                      <button
-                        type="button"
-                        onClick={() => setActiveProject(project)}
-                        className="ap-btn-outline"
-                        style={{ minHeight: "42px", borderRadius: "10px", fontSize: "0.82rem" }}
-                      >
-                        VIEW DETAILS
-                      </button>
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ap-icon-btn"
-                        aria-label={`Buka GitHub ${project.title}`}
-                        style={{ borderRadius: "10px" }}
-                      >
-                        <ExternalLink size={16} />
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
 
             <div style={{ display: "flex", justifyContent: "center", marginTop: "36px" }}>

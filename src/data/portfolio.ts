@@ -20,6 +20,8 @@ export interface ProjectItem {
   subtitle: string;
   imagePath: string;
   repoUrl: string;
+  liveUrl?: string;
+  liveLabel?: string;
   summary: string;
   highlights: string[];
   tags: string[];
@@ -58,6 +60,7 @@ export const PORTFOLIO_PROFILE = {
   linkedinCertsUrl: "https://www.linkedin.com/in/muh-arsa/details/certifications/",
   githubUrl: "https://github.com/LiZUie",
   githubReposUrl: "https://github.com/LiZUie?tab=repositories",
+  devtoUrl: "https://dev.to/lizui",
   setupContactEmail: "arsa@example.com",
   roles: [
     "Cloud & DevSecOps Builder",
@@ -86,7 +89,7 @@ export const PERSONAL_DETAILS = [
   { label: "INSTITUTION", value: PORTFOLIO_PROFILE.institution },
   { label: "GITHUB", value: "github.com/LiZUie" },
   { label: "LINKEDIN", value: "linkedin.com/in/muh-arsa" },
-  { label: "STATUS", value: "Setup Mode · Open to Collaborate" },
+  { label: "DEV.TO", value: "dev.to/lizui" },
 ] as const;
 
 export const CERTIFICATIONS: CertificationItem[] = [
@@ -284,6 +287,22 @@ export const TECH_STACK = {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "desa-wisata-karangtalun",
+    title: "Desa Wisata Karangtalun",
+    subtitle: "Portal Jejaring Wisata & UMKM Lokal",
+    imagePath: "/projects/karangtalun.jpg",
+    repoUrl: "https://github.com/LiZUie/Desa-Wisata-Karangtalun-Dummy-",
+    liveUrl: "/demos/karangtalun/index.html",
+    summary:
+      "Portal jejaring desa wisata kawasan Karangtalun yang menghimpun profil desa wisata, atraksi alam dan budaya, paket kunjungan, serta produk suvenir warga lokal.",
+    highlights: [
+      "Dibangun dengan HTML5, CSS3 responsif, dan JavaScript interaktif (filter & mode gelap).",
+      "Dilengkapi navigasi paket wisata, galeri suvenir UMKM warga, dan tata letak mobile drawer.",
+      "Dapat dibuka langsung live melalui /demos/karangtalun/index.html dari portofolio ini.",
+    ],
+    tags: ["HTML5", "CSS3", "JAVASCRIPT", "LIVE DEMO"],
+  },
+  {
     id: "bantul-tourism",
     title: "Visit Bantul Portal",
     subtitle: "Web Pariwisata Kabupaten Bantul",
@@ -320,6 +339,9 @@ export const PROJECTS: ProjectItem[] = [
     imagePath: "/projects/cloudops-agent.svg",
     repoUrl:
       "https://github.com/LiZUie/No-Pipeline-No-Problem-An-Instant-Serverless-CloudOps-FinOps-DevSecOps-Agent-on-Amazon-Bedrock",
+    liveUrl:
+      "https://dev.to/lizui/no-pipeline-no-problem-building-an-instant-serverless-cloudops-finops-devsecops-agent-on-1oa7",
+    liveLabel: "READ ARTICLE",
     summary:
       "Agen AI serverless di atas AWS Lambda dan Amazon Bedrock Nova Micro yang menghasilkan kode Terraform, menghitung estimasi biaya FinOps regional, dan memeriksa 6 pilar keamanan CIS.",
     highlights: [
@@ -357,17 +379,27 @@ export function replyToVisitorQuestion(rawInput: string): string {
     q.includes("project") ||
     q.includes("karya") ||
     q.includes("bantul") ||
+    q.includes("karangtalun") ||
     q.includes("kafe") ||
     q.includes("coffee") ||
     q.includes("bedrock")
   ) {
-    return `Ada ${PROJECTS.length} proyek utama di portofolio ini: Visit Bantul Portal (Next.js + Leaflet), Lizui Coffee POS (Next.js + SQLite), dan Serverless CloudOps Agent (AWS Lambda + Amazon Bedrock Nova Micro).`;
+    return `Ada ${PROJECTS.length} proyek utama di portofolio ini: Desa Wisata Karangtalun (bisa langsung dibuka live demo), Visit Bantul Portal (Next.js + Leaflet), Lizui Coffee POS (Next.js + SQLite), dan Serverless CloudOps Agent (AWS Lambda + Amazon Bedrock Nova Micro).`;
   }
   if (q.includes("stack") || q.includes("skill") || q.includes("bahasa") || q.includes("teknologi") || q.includes("laravel") || q.includes("docker")) {
     return "Tech stack Arsa terbagi tiga: Frontend (React, Next.js, TypeScript, Tailwind CSS), Backend (Laravel, Node.js, SQLite, MySQL, Python), serta Cloud, Container & Networking (AWS, Google Cloud, Huawei Cloud, Docker, dan Cisco Networking).";
   }
-  if (q.includes("cv") || q.includes("kontak") || q.includes("contact") || q.includes("linkedin") || q.includes("github")) {
-    return "Portofolio ini masih dalam tahap setup awal sehingga file CV belum dilampirkan. Kamu bisa mengecek GitHub @LiZUie atau LinkedIn linkedin.com/in/muh-arsa, serta mencoba formulir kontak di bagian bawah.";
+  if (
+    q.includes("cv") ||
+    q.includes("kontak") ||
+    q.includes("contact") ||
+    q.includes("linkedin") ||
+    q.includes("github") ||
+    q.includes("dev.to") ||
+    q.includes("devto") ||
+    q.includes("artikel")
+  ) {
+    return "Portofolio ini masih dalam tahap setup awal sehingga file CV belum dilampirkan. Kamu bisa mengecek GitHub @LiZUie, tulisan teknis di dev.to/lizui, LinkedIn linkedin.com/in/muh-arsa, serta formulir kontak di bagian bawah.";
   }
   return `Saya Arsa Assistant. Kamu bisa bertanya tentang ${CERTIFICATIONS.length} sertifikat AWS, Huawei ICT & Cisco, 3 proyek GitHub (${PROJECTS.map((p) => p.title).join(", ")}), tech stack, atau latar belakang Arsa di Sekolah Vokasi UGM.`;
 }

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jejaring Desa Wisata Karangtalun | Atraksi, Paket Wisata, dan Suvenir Lokal</title>
+  <meta name="description" content="Portal jejaring desa wisata Kecamatan Karangtalun yang menghimpun profil desa wisata, atraksi alam dan budaya, paket kunjungan, serta suvenir warga.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect width='28' height='28' rx='6' fill='%230F1E4A'/%3E%3Cpath d='M5 20L11 11L15.5 17L19 13L23 20H5Z' stroke='%23E5BA4B' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@600;700&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#beranda" aria-label="Beranda Jejaring Desa Wisata">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="5" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M6 19L11.5 11.5L15.5 16.5L18.5 13L22 19H6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand-text">Desa Wisata Karangtalun</span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a class="nav-link" href="#desa">Desa Wisata</a>
+          <a class="nav-link" href="#atraksi">Atraksi</a>
+          <a class="nav-link" href="#paket">Paket Wisata</a>
+          <a class="nav-link" href="#suvenir">Suvenir</a>
+          <a class="nav-link" href="#langganan">Informasi</a>
+        </nav>
+
+        <button id="theme-toggle" class="btn-theme" type="button" aria-pressed="false" aria-label="Ganti ke mode gelap">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3A7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+          <span class="theme-label">Mode Gelap</span>
+        </button>
+
+        <button id="menu-toggle" class="btn-menu" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20"></path>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Navigasi seluler">
+        <a class="mobile-nav-link" href="#desa">Desa Wisata</a>
+        <a class="mobile-nav-link" href="#atraksi">Atraksi Wisata</a>
+        <a class="mobile-nav-link" href="#paket">Paket Wisata</a>
+        <a class="mobile-nav-link" href="#suvenir">Suvenir Lokal</a>
+        <a class="mobile-nav-link" href="#langganan">Update Informasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <section id="beranda" class="hero-banner">
+      <img
+        class="hero-bg-img"
+        src="./assets/hero-wilayah.jpg"
+        alt="Bentang alam sawah terasering perbukitan dan perkampungan Desa Wisata Karangtalun"
+        width="1376"
+        height="768"
+        fetchpriority="high"
+      >
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title">Masyarakat Desa Sebagai Tuan Rumah Pembangunan Pariwisata</h1>
+        <p class="hero-subtitle">
+          Portal jejaring desa wisata kawasan Karangtalun yang merangkum profil desa, atraksi alam dan budaya, paket belajar warga, hingga produk suvenir lokal.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn-gold" href="#desa">Jelajahi Desa Wisata</a>
+          <a class="btn-ghost-light" href="#paket">Lihat Paket Kunjungan</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="desa" class="section-block">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="section-title">Desa Wisata di Kawasan Karangtalun</h2>
+          <div class="gold-rule" aria-hidden="true"></div>
+          <p class="section-lead">Saring berdasarkan klasifikasi perkembangan desa atau cari nama desa dan potensinya.</p>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-field">
+            <label for="search-desa">Cari desa wisata atau daya tarik</label>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20L16.2 16.2"></path>
+              </svg>
+              <input id="search-desa" type="search" placeholder="Cari Karangtalun, Sumberharjo, Sidomulyo, atau tenun..." autocomplete="off">
+            </div>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter klasifikasi desa wisata">
+            <button class="filter-btn is-active" type="button" data-desa-kat="Semua" aria-pressed="true">Semua</button>
+            <button class="filter-btn" type="button" data-desa-kat="Maju" aria-pressed="false">Maju</button>
+            <button class="filter-btn" type="button" data-desa-kat="Berkembang" aria-pressed="false">Berkembang</button>
+            <button class="filter-btn" type="button" data-desa-kat="Rintisan" aria-pressed="false">Rintisan</button>
+          </div>
+        </div>
+
+        <div class="status-line">
+          <p id="desa-count" aria-live="polite">Menampilkan 3 desa wisata</p>
+          <button id="reload-desa-btn" class="btn-outline-sm" type="button">Muat Ulang</button>
+        </div>
+
+        <div id="desa-loading" class="state-box" role="status" aria-live="polite" hidden>
+          <p class="state-title">Memuat daftar desa wisata...</p>
+          <p class="state-desc">Menyiapkan data profil dan klasifikasi desa.</p>
+        </div>
+
+        <div id="desa-error" class="state-box state-error" role="alert" hidden>
+          <p class="state-title">Data desa wisata gagal dimuat</p>
+          <p class="state-desc">Terjadi gangguan saat membaca daftar desa.</p>
+          <button id="retry-desa-btn" class="btn-secondary" type="button">Coba Lagi</button>
+        </div>
+
+        <div id="desa-empty" class="state-box" hidden>
+          <p class="state-title">Desa wisata tidak ditemukan</p>
+          <p class="state-desc">Tidak ada desa yang cocok dengan kata kunci atau klasifikasi yang dipilih.</p>
+          <button id="reset-desa-btn" class="btn-secondary" type="button">Tampilkan Semua Desa</button>
+        </div>
+
+        <div id="desa-grid" class="photo-card-grid"></div>
+      </div>
+    </section>
+
+    <section id="atraksi" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="section-title">Atraksi Wisata</h2>
+          <div class="gold-rule" aria-hidden="true"></div>
+          <p class="section-lead">Pilihan aktivitas alam, budaya, dan eduwisata yang dikelola kelompok sadar wisata setempat.</p>
+        </div>
+
+        <div class="filter-pills filter-centered" role="group" aria-label="Filter kategori atraksi wisata">
+          <button class="atraksi-btn is-active" type="button" data-atraksi-kat="Semua" aria-pressed="true">Semua Atraksi</button>
+          <button class="atraksi-btn" type="button" data-atraksi-kat="Wisata Alam" aria-pressed="false">Wisata Alam</button>
+          <button class="atraksi-btn" type="button" data-atraksi-kat="Wisata Budaya" aria-pressed="false">Wisata Budaya</button>
+          <button class="atraksi-btn" type="button" data-atraksi-kat="Eduwisata" aria-pressed="false">Eduwisata</button>
+        </div>
+
+        <div id="atraksi-empty" class="state-box" hidden>
+          <p class="state-title">Belum ada atraksi pada kategori ini</p>
+          <p class="state-desc">Pilih kategori lain untuk melihat aktivitas wisata yang tersedia.</p>
+        </div>
+
+        <div id="atraksi-grid" class="photo-card-grid"></div>
+      </div>
+    </section>
+
+    <section id="paket" class="section-block">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="section-title">Paket Wisata</h2>
+          <div class="gold-rule" aria-hidden="true"></div>
+          <p class="section-lead">Rangkaian kegiatan terpadu bagi rombongan pelajar, komunitas, maupun wisatawan keluarga.</p>
+        </div>
+
+        <div id="paket-list" class="package-grid"></div>
+      </div>
+    </section>
+
+    <section id="suvenir" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="section-title">Suvenir dan Produk Desa</h2>
+          <div class="gold-rule" aria-hidden="true"></div>
+          <p class="section-lead">Karya perajin dan hasil olahan pangan warga yang dapat dipesan saat berkunjung.</p>
+        </div>
+
+        <div id="suvenir-grid" class="souvenir-grid"></div>
+      </div>
+    </section>
+
+    <section id="langganan" class="newsletter-banner">
+      <img
+        class="newsletter-bg"
+        src="./assets/wisata-airterjun.jpg"
+        alt=""
+        width="1200"
+        height="896"
+        loading="lazy"
+      >
+      <div class="newsletter-scrim" aria-hidden="true"></div>
+      <div class="container newsletter-inner">
+        <div class="newsletter-box">
+          <h2 class="newsletter-title">Dapatkan Update Informasi</h2>
+          <p class="newsletter-desc">Masukkan alamat email Anda untuk menerima kabar jadwal panen raya dan agenda budaya desa.</p>
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <div class="newsletter-field">
+              <label for="sub-email">Alamat Email</label>
+              <input id="sub-email" type="email" placeholder="nama@email.com" autocomplete="email" required>
+            </div>
+            <button class="btn-gold" type="submit">Berlangganan</button>
+          </form>
+          <p id="newsletter-feedback" class="newsletter-feedback" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <p class="footer-brand">Desa Wisata Karangtalun</p>
+        <p class="footer-meta">Jejaring Informasi Desa Wisata dan Ekonomi Kreatif Warga</p>
+        <p class="footer-meta">Dikembangkan dalam Program Kemasyarakatan oleh Muhammad Arsa Faturrahman Saleh.</p>
+        <div class="footer-contact">
+          <p>Kontak Pengelola: +62 811-0000-2190</p>
+          <p>Email: info@karangtalun-wisata.id</p>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Klasifikasi Desa Wisata</h3>
+        <ul class="footer-list">
+          <li><a href="#desa" data-jump-desa="Maju">Desa Wisata Maju</a></li>
+          <li><a href="#desa" data-jump-desa="Berkembang">Desa Wisata Berkembang</a></li>
+          <li><a href="#desa" data-jump-desa="Rintisan">Desa Wisata Rintisan</a></li>
+          <li><a href="#desa" data-jump-desa="Semua">Semua Desa Wisata</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Kategori Atraksi dan Layanan</h3>
+        <ul class="footer-list">
+          <li><a href="#atraksi" data-jump-atraksi="Wisata Alam">Wisata Alam</a></li>
+          <li><a href="#atraksi" data-jump-atraksi="Wisata Budaya">Wisata Budaya</a></li>
+          <li><a href="#atraksi" data-jump-atraksi="Eduwisata">Eduwisata</a></li>
+          <li><a href="#paket">Paket Kunjungan Wisata</a></li>
+          <li><a href="#suvenir">Suvenir Produk Lokal</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>Jejaring Desa Wisata Karangtalun | Informasi Potensi Wilayah</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel" tabindex="-1">
+      <div class="modal-head">
+        <span id="modal-badge" class="modal-badge">Kategori</span>
+        <button id="modal-close" class="btn-close" type="button" aria-label="Tutup jendela rincian">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6L18 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-media" id="modal-media"></div>
+        <div class="modal-content">
+          <h3 id="modal-title" class="modal-title">Judul</h3>
+          <p id="modal-location" class="modal-location">Lokasi</p>
+          <p id="modal-desc" class="modal-desc">Deskripsi</p>
+
+          <dl class="modal-meta-list" id="modal-meta-list"></dl>
+
+          <div class="modal-actions">
+            <a id="modal-primary-link" class="btn-gold" href="#" target="_blank" rel="noopener noreferrer">Hubungi Pengelola via WhatsApp</a>
+            <button id="modal-copy-btn" class="btn-secondary" type="button">Salin Rincian</button>
+          </div>
+          <p id="modal-copy-status" class="modal-copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
