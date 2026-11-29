@@ -181,7 +181,7 @@ export function PortfolioShell() {
     const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
     if (!endpoint) {
       setContactStatus(
-        "Terima kasih atas pesannya! Untuk respons lebih cepat saat ini, silakan hubungi langsung melalui LinkedIn (in/muh-arsa) atau GitHub (@LiZUie).",
+        "Terima kasih — pesan disimpan, untuk respons selanjutnya akan saya hubungi atau follow up pada Gmail.",
       );
       return;
     }
