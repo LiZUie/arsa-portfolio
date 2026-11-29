@@ -67,6 +67,7 @@ export function PortfolioShell() {
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
+  const [contactSending, setContactSending] = useState(false);
   const [contactStatus, setContactStatus] = useState<string | null>(null);
 
   useEffect(() => {
@@ -170,15 +171,48 @@ export function PortfolioShell() {
 
   const typedRole = PORTFOLIO_PROFILE.roles[roleIndex].slice(0, charCount);
 
-  function handleContactSubmit(e: React.FormEvent) {
+  async function handleContactSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) {
-      setContactStatus("Lengkapi nama, email, dan pesan terlebih dahulu.");
+      setContactStatus("Mohon lengkapi nama, email, dan isi pesan sebelum mengirim.");
       return;
     }
-    setContactStatus(
-      `Siap! Ini mode setup — untuk mengaktifkan kirim pesan langsung, ganti contactEmail di src/data/portfolio.ts atau sambungkan endpoint email.`,
-    );
+
+    const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+    if (!endpoint) {
+      setContactStatus(
+        "Terima kasih atas pesannya! Untuk respons lebih cepat saat ini, silakan hubungi langsung melalui LinkedIn (in/muh-arsa) atau GitHub (@LiZUie).",
+      );
+      return;
+    }
+
+    try {
+      setContactSending(true);
+      setContactStatus(null);
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: contactName.trim(),
+          email: contactEmail.trim(),
+          message: contactMessage.trim(),
+        }),
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      setContactName("");
+      setContactEmail("");
+      setContactMessage("");
+      setContactStatus("Pesan terkirim! Terima kasih sudah menghubungi saya.");
+    } catch {
+      setContactStatus("Gagal mengirim pesan melalui formulir. Silakan hubungi via LinkedIn atau GitHub.");
+    } finally {
+      setContactSending(false);
+    }
   }
 
   return (
@@ -714,10 +748,9 @@ export function PortfolioShell() {
               style={{ padding: "28px", display: "grid", gap: "18px" }}
             >
               <div>
-                <h3 style={{ fontSize: "1.2rem", fontWeight: 800 }}>Send a Message (Setup Draft)</h3>
+                <h3 style={{ fontSize: "1.2rem", fontWeight: 800 }}>Send an Email directly.</h3>
                 <p style={{ fontSize: "0.88rem", color: "var(--ap-ink-muted)", marginTop: "4px" }}>
-                  Formulir siap pakai. Untuk menerima email langsung, hubungkan endpoint atau ganti alamat di{" "}
-                  <code className="ap-mono">src/data/portfolio.ts</code>.
+                  Tertarik berkolaborasi di bidang web development, cloud architecture, atau peluang kerja dan magang? Kirim pesan langsung melalui formulir di bawah ini.
                 </p>
               </div>
 
@@ -730,7 +763,7 @@ export function PortfolioShell() {
                   type="text"
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
-                  placeholder="Nama lengkap kamu"
+                  placeholder="Nama lengkap Anda"
                   style={{
                     minHeight: "46px",
                     paddingInline: "14px",
@@ -751,7 +784,7 @@ export function PortfolioShell() {
                   type="email"
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
-                  placeholder="nama@contoh.com"
+                  placeholder="email@domain.com"
                   style={{
                     minHeight: "46px",
                     paddingInline: "14px",
@@ -772,7 +805,7 @@ export function PortfolioShell() {
                   rows={4}
                   value={contactMessage}
                   onChange={(e) => setContactMessage(e.target.value)}
-                  placeholder="Tulis pesan atau ajakan kolaborasi..."
+                  placeholder="Ceritakan kebutuhan proyek, kolaborasi, atau pesan Anda..."
                   style={{
                     padding: "12px 14px",
                     borderRadius: "10px",
@@ -799,8 +832,13 @@ export function PortfolioShell() {
                 </p>
               ) : null}
 
-              <button type="submit" className="ap-btn-primary" style={{ borderRadius: "10px" }}>
-                SEND MESSAGE
+              <button
+                type="submit"
+                disabled={contactSending}
+                className="ap-btn-primary"
+                style={{ borderRadius: "10px", opacity: contactSending ? 0.7 : 1 }}
+              >
+                {contactSending ? "SENDING..." : "SEND MESSAGE"}
               </button>
             </form>
           </div>
