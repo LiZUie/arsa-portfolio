@@ -1,5 +1,17 @@
 export type IssuerGroup = "aws" | "huawei" | "cisco" | "gcp";
 
+export type AwsLabTrack = "networking" | "database" | "kubernetes" | "iam";
+
+export interface AwsHandsOnLab {
+  id: string;
+  title: string;
+  track: AwsLabTrack;
+  trackLabel: string;
+  services: string[];
+  libraryUrl: string;
+  featured?: boolean;
+}
+
 export interface CertificationItem {
   id: string;
   dateLabel: string;
@@ -60,6 +72,8 @@ export const PORTFOLIO_PROFILE = {
   linkedinCertsUrl: "https://www.linkedin.com/in/muh-arsa/details/certifications/",
   githubUrl: "https://github.com/LiZUie",
   githubReposUrl: "https://github.com/LiZUie?tab=repositories",
+  nextworkProfileUrl: "https://nextwork.ai/portfolio/muhammad-arsa",
+  nextworkLibraryUrl: "https://nextwork.ai/portfolio/muhammad-arsa/library",
   devtoUrl: "https://dev.to/lizui",
   setupContactEmail: "arsa@example.com",
   roles: [
@@ -78,7 +92,7 @@ export const PORTFOLIO_PROFILE = {
 } as const;
 
 export const HERO_HIGHLIGHTS = [
-  { id: "certs", label: "13 Verified Credentials", icon: "award" },
+  { id: "certs", label: "14 Verified Credentials", icon: "award" },
   { id: "focus", label: "Multi-Cloud · Network · Web", icon: "code" },
   { id: "campus", label: "Internet Eng. Tech — UGM", icon: "campus" },
 ] as const;
@@ -129,6 +143,19 @@ export const CERTIFICATIONS: CertificationItem[] = [
     summary:
       "Menyelesaikan studi dan evaluasi modul layanan cloud inti Huawei mencakup Cloud Applications dan komputasi awan.",
     tags: ["CLOUD APPLICATIONS", "KOMPUTASI CLOUD", "HUAWEI CLOUD"],
+  },
+  {
+    id: "aws-restart-graduate",
+    dateLabel: "Dec 2026",
+    issuer: "AWS TRAINING & CERTIFICATION",
+    issuerGroup: "aws",
+    title: "AWS re/Start Graduate",
+    credentialCode: "2c03375e-8fe4-49d1-ba76-3ab8f4505ce5",
+    verifyUrl: "https://www.credly.com/badges/2c03375e-8fe4-49d1-ba76-3ab8f4505ce5/public_url",
+    assetType: "badge",
+    summary:
+      "Lulus program pelatihan intensif AWS re/Start untuk kesiapan karier cloud dengan pembelajaran berbasis skenario nyata, hands-on labs, dan coursework bersama mentor serta instruktur terakreditasi.",
+    tags: ["AWS RE/START", "SCENARIO-BASED LEARNING", "HANDS-ON LABS"],
   },
   {
     id: "aws-app-networking",
@@ -353,18 +380,210 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+const NEXTWORK_LIBRARY_URL = "https://nextwork.ai/portfolio/muhammad-arsa/library";
+
+export const AWS_HANDS_ON_LABS: AwsHandsOnLab[] = [
+  {
+    id: "nw-vpc-endpoints",
+    title: "VPC Endpoints",
+    track: "networking",
+    trackLabel: "VPC & Networking",
+    services: ["Interface Endpoint", "PrivateLink"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+    featured: true,
+  },
+  {
+    id: "nw-access-s3-vpc",
+    title: "Access S3 from a VPC",
+    track: "networking",
+    trackLabel: "VPC & Networking",
+    services: ["Gateway Endpoint", "Amazon S3"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-vpc-flow-logs",
+    title: "VPC Monitoring with Flow Logs",
+    track: "networking",
+    trackLabel: "VPC & Networking",
+    services: ["VPC Flow Logs", "CloudWatch"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+    featured: true,
+  },
+  {
+    id: "nw-vpc-peering",
+    title: "VPC Peering",
+    track: "networking",
+    trackLabel: "VPC & Networking",
+    services: ["Peering Connection", "Route Tables"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-test-vpc-connectivity",
+    title: "Testing VPC Connectivity",
+    track: "networking",
+    trackLabel: "VPC & Networking",
+    services: ["Amazon VPC", "Network Diagnostics"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-launch-vpc-resources",
+    title: "Launching VPC Resources",
+    track: "networking",
+    trackLabel: "VPC & Networking",
+    services: ["Amazon EC2", "Public Subnet"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-private-subnet",
+    title: "Creating a Private Subnet",
+    track: "networking",
+    trackLabel: "VPC & Networking",
+    services: ["Private Subnet", "Network ACLs"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-vpc-traffic-security",
+    title: "VPC Traffic Flow and Security",
+    track: "networking",
+    trackLabel: "VPC & Networking",
+    services: ["Security Groups", "Route Tables"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-build-vpc",
+    title: "Build a Virtual Private Cloud",
+    track: "networking",
+    trackLabel: "VPC & Networking",
+    services: ["Amazon VPC", "Internet Gateway"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-k8s-deploy-backend",
+    title: "Deploy Backend with Kubernetes",
+    track: "kubernetes",
+    trackLabel: "Kubernetes & EKS",
+    services: ["Kubernetes", "Backend Service"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+    featured: true,
+  },
+  {
+    id: "nw-k8s-manifests",
+    title: "Create Kubernetes Manifests",
+    track: "kubernetes",
+    trackLabel: "Kubernetes & EKS",
+    services: ["YAML Manifests", "Pods & Services"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-k8s-setup-deployment",
+    title: "Set Up Kubernetes Deployment",
+    track: "kubernetes",
+    trackLabel: "Kubernetes & EKS",
+    services: ["Amazon EKS", "kubectl"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-k8s-launch-cluster",
+    title: "Launch a Kubernetes Cluster",
+    track: "kubernetes",
+    trackLabel: "Kubernetes & EKS",
+    services: ["Amazon EKS", "Cloud Compute"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-dynamodb-query",
+    title: "Query Data with DynamoDB",
+    track: "database",
+    trackLabel: "Database & Storage",
+    services: ["Amazon DynamoDB", "NoSQL Query"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+    featured: true,
+  },
+  {
+    id: "nw-dynamodb-load",
+    title: "Load Data into DynamoDB",
+    track: "database",
+    trackLabel: "Database & Storage",
+    services: ["Amazon DynamoDB", "AWS CLI"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-aurora-webapp",
+    title: "Connect a Web App with Aurora",
+    track: "database",
+    trackLabel: "Database & Storage",
+    services: ["Amazon Aurora", "Web Integration"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+    featured: true,
+  },
+  {
+    id: "nw-aurora-ec2",
+    title: "Aurora Database with EC2",
+    track: "database",
+    trackLabel: "Database & Storage",
+    services: ["Amazon Aurora", "Amazon EC2"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-s3-host-website",
+    title: "Host a Website on Amazon S3",
+    track: "database",
+    trackLabel: "Database & Storage",
+    services: ["Amazon S3", "Static Hosting"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+  {
+    id: "nw-cloud-security-iam",
+    title: "Cloud Security with AWS IAM",
+    track: "iam",
+    trackLabel: "IAM & Security",
+    services: ["AWS IAM", "Policies & Roles"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+    featured: true,
+  },
+  {
+    id: "nw-setup-aws-account",
+    title: "Set Up An AWS Account",
+    track: "iam",
+    trackLabel: "IAM & Security",
+    services: ["AWS Account", "IAM Access"],
+    libraryUrl: NEXTWORK_LIBRARY_URL,
+  },
+];
+
+export const FEATURED_AWS_LABS: AwsHandsOnLab[] = [
+  ...AWS_HANDS_ON_LABS.filter((lab) => lab.track === "kubernetes" && lab.featured),
+  ...AWS_HANDS_ON_LABS.filter((lab) => lab.track === "database" && lab.featured),
+  ...AWS_HANDS_ON_LABS.filter((lab) => lab.track === "networking" && lab.featured),
+  ...AWS_HANDS_ON_LABS.filter((lab) => lab.track === "iam" && lab.featured),
+];
+
 export function replyToVisitorQuestion(rawInput: string): string {
   const q = rawInput.trim().toLowerCase();
   if (!q) {
-    return "Silakan ketik pertanyaan seputar sertifikat AWS/Huawei/Cisco, proyek GitHub, tech stack, atau latar belakang kuliah Arsa.";
+    return "Silakan ketik pertanyaan seputar sertifikat AWS/Huawei/Cisco, kegiatan hands-on AWS di NextWork, proyek GitHub, tech stack, atau latar belakang kuliah Arsa.";
   }
   if (q.includes("siapa") || q.includes("who") || q.includes("arsa") || q.includes("profil")) {
     return `Ini portofolio ${PORTFOLIO_PROFILE.fullName}, mahasiswa ${PORTFOLIO_PROFILE.major} di ${PORTFOLIO_PROFILE.institution} yang fokus pada Next.js, AWS cloud serverless, serta jaringan Cisco.`;
   }
   if (
+    q.includes("nextwork") ||
+    q.includes("lab") ||
+    q.includes("praktikum") ||
+    q.includes("kegiatan aws") ||
+    q.includes("vpc") ||
+    q.includes("kubernetes") ||
+    q.includes("aurora") ||
+    q.includes("dynamodb")
+  ) {
+    return `Arsa telah mendokumentasikan ${AWS_HANDS_ON_LABS.length} hands-on labs AWS di NextWork (${PORTFOLIO_PROFILE.nextworkLibraryUrl}), meliputi konfigurasi Amazon VPC & Flow Logs, klaster Kubernetes (EKS), basis data Aurora & DynamoDB, static hosting Amazon S3, serta keamanan AWS IAM.`;
+  }
+  if (
     q.includes("sertif") ||
     q.includes("cert") ||
     q.includes("aws") ||
+    q.includes("re/start") ||
+    q.includes("restart") ||
     q.includes("gcp") ||
     q.includes("google") ||
     q.includes("huawei") ||
@@ -372,7 +591,7 @@ export function replyToVisitorQuestion(rawInput: string): string {
     q.includes("cisco") ||
     q.includes("ccna")
   ) {
-    return `Saat ini tercatat ${CERTIFICATIONS.length} sertifikat & badge terverifikasi: 2 dari Google Cloud (Cloud Computing Foundations: Infrastructure & Fundamentals), 4 dari AWS (Technical Essentials, Application Networking, Cloud Web Application Builder, Generative AI), 4 dari Huawei ICT Academy (Cloud Service V3.5, Cloud Computing V5.5, AI V4.0, Big Data V3.5), dan 3 dari Cisco Networking Academy (2x CCNA + Network Defense).`;
+    return `Saat ini tercatat ${CERTIFICATIONS.length} sertifikat & badge terverifikasi: 2 dari Google Cloud (Cloud Computing Foundations: Infrastructure & Fundamentals), 5 dari AWS (AWS re/Start Graduate, Technical Essentials, Application Networking, Cloud Web Application Builder, Generative AI), 4 dari Huawei ICT Academy (Cloud Service V3.5, Cloud Computing V5.5, AI V4.0, Big Data V3.5), dan 3 dari Cisco Networking Academy (2x CCNA + Network Defense). Selain itu ada ${AWS_HANDS_ON_LABS.length} dokumentasi hands-on labs AWS di NextWork.`;
   }
   if (
     q.includes("proyek") ||
@@ -399,7 +618,7 @@ export function replyToVisitorQuestion(rawInput: string): string {
     q.includes("devto") ||
     q.includes("artikel")
   ) {
-    return "Portofolio ini masih dalam tahap setup awal sehingga file CV belum dilampirkan. Kamu bisa mengecek GitHub @LiZUie, tulisan teknis di dev.to/lizui, LinkedIn linkedin.com/in/muh-arsa, serta formulir kontak di bagian bawah.";
+    return "Portofolio ini masih dalam tahap setup awal sehingga file CV belum dilampirkan. Kamu bisa mengecek GitHub @LiZUie, portofolio lab AWS di NextWork, tulisan teknis di dev.to/lizui, LinkedIn linkedin.com/in/muh-arsa, serta formulir kontak di bagian bawah.";
   }
-  return `Saya Arsa Assistant. Kamu bisa bertanya tentang ${CERTIFICATIONS.length} sertifikat AWS, Huawei ICT & Cisco, 3 proyek GitHub (${PROJECTS.map((p) => p.title).join(", ")}), tech stack, atau latar belakang Arsa di Sekolah Vokasi UGM.`;
+  return `Saya Arsa Assistant. Kamu bisa bertanya tentang ${CERTIFICATIONS.length} sertifikat (termasuk AWS re/Start Graduate), ${AWS_HANDS_ON_LABS.length} hands-on labs AWS di NextWork, ${PROJECTS.length} proyek utama (${PROJECTS.map((p) => p.title).join(", ")}), tech stack, atau latar belakang Arsa di Sekolah Vokasi UGM.`;
 }

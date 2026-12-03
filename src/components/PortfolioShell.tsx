@@ -23,8 +23,10 @@ import {
 import { Reveal } from "@/components/Reveal";
 import { TechLogo } from "@/components/TechLogo";
 import {
+  AWS_HANDS_ON_LABS,
   CERTIFICATIONS,
   type CertificationItem,
+  FEATURED_AWS_LABS,
   HERO_HIGHLIGHTS,
   type IssuerGroup,
   PERSONAL_DETAILS,
@@ -730,6 +732,76 @@ export function PortfolioShell() {
               >
                 VIEW MORE PROJECTS ON GITHUB <ExternalLink size={16} />
               </a>
+            </div>
+
+            <div
+              id="aws-labs"
+              style={{
+                marginTop: "64px",
+                paddingTop: "56px",
+                borderTop: "1px solid var(--ap-border)",
+              }}
+            >
+              <Reveal>
+                <div className="ap-section-head">
+                  <span className="ap-eyebrow">AWS HANDS-ON PORTFOLIO</span>
+                  <h3>AWS Cloud Labs</h3>
+                  <p style={{ color: "var(--ap-ink-muted)", maxWidth: "60ch", marginInline: "auto", marginTop: "10px" }}>
+                    {FEATURED_AWS_LABS.length} praktikum pilihan dari {AWS_HANDS_ON_LABS.length} dokumentasi lab AWS di
+                    NextWork, mencakup Kubernetes, Amazon Aurora, VPC, DynamoDB, dan keamanan IAM.
+                  </p>
+                </div>
+              </Reveal>
+
+              <div className="ap-labs-grid">
+                {FEATURED_AWS_LABS.map((lab) => (
+                  <a
+                    key={lab.id}
+                    href={lab.libraryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ap-card ap-lab-card"
+                  >
+                    <div>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: "8px",
+                        }}
+                      >
+                        <span className="ap-mono" style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--ap-ink-muted)" }}>
+                          {lab.trackLabel}
+                        </span>
+                        <ExternalLink size={14} aria-hidden="true" style={{ color: "var(--ap-ink-muted)", flexShrink: 0 }} />
+                      </div>
+                      <h4 style={{ fontSize: "1.02rem", fontWeight: 800, marginTop: "8px", lineHeight: 1.35 }}>
+                        {lab.title}
+                      </h4>
+                    </div>
+
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                      {lab.services.map((service) => (
+                        <span key={service} className="ap-tag ap-mono">
+                          {service}
+                        </span>
+                      ))}
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "center", marginTop: "32px" }}>
+                <a
+                  href={PORTFOLIO_PROFILE.nextworkLibraryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ap-btn-primary"
+                >
+                  VIEW FULL LIBRARY ON NEXTWORK <ExternalLink size={16} />
+                </a>
+              </div>
             </div>
           </div>
         </section>
