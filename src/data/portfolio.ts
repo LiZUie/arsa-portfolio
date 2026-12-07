@@ -378,6 +378,22 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["AWS LAMBDA", "AMAZON BEDROCK", "TERRAFORM", "DEVSECOPS"],
   },
+  {
+    id: "lizui-fashion",
+    title: "Lizui-Fashion Lookbook",
+    subtitle: "Interactive 3D Rack & Streetwear Concept Store",
+    imagePath: "/projects/lizui-fashion.png",
+    repoUrl: "https://github.com/LiZUie/Lizui-Fashion",
+    liveUrl: "/demos/lizui-fashion/index.html",
+    summary:
+      "Lookbook streetwear dan concept storefront interaktif berbasis rak besi 3D untuk 16 item lintas 7 kategori (Tops, Outerwear, Pants, Shoes, Bags, Caps, Socks) lengkap dengan Quick Inspect dan bag simulasi.",
+    highlights: [
+      "Rak 3D interaktif dengan rotasi spring Motion saat hover/keyboard serta modal zoom Front/Back dan hangtag varian warna.",
+      "Micro-interaction di bawah anggaran 300ms (Motion physics, toast feedback, dan Web Haptics API).",
+      "Dapat dicoba langsung live melalui /demos/lizui-fashion/index.html dari portofolio ini.",
+    ],
+    tags: ["REACT", "TYPESCRIPT", "MOTION", "LIVE DEMO"],
+  },
 ];
 
 const NEXTWORK_LIBRARY_URL = "https://nextwork.ai/portfolio/muhammad-arsa/library";
@@ -601,9 +617,11 @@ export function replyToVisitorQuestion(rawInput: string): string {
     q.includes("karangtalun") ||
     q.includes("kafe") ||
     q.includes("coffee") ||
+    q.includes("fashion") ||
+    q.includes("lizui") ||
     q.includes("bedrock")
   ) {
-    return `Ada ${PROJECTS.length} proyek utama di portofolio ini: Desa Wisata Karangtalun (bisa langsung dibuka live demo), Visit Bantul Portal (Next.js + Leaflet), Lizui Coffee POS (Next.js + SQLite), dan Serverless CloudOps Agent (AWS Lambda + Amazon Bedrock Nova Micro).`;
+    return `Ada ${PROJECTS.length} proyek utama di portofolio ini: Desa Wisata Karangtalun (bisa langsung dibuka live demo), Visit Bantul Portal (Next.js + Leaflet), Lizui Coffee POS (Next.js + SQLite), Serverless CloudOps Agent (AWS Lambda + Amazon Bedrock Nova Micro), dan Lizui-Fashion Lookbook (React + Motion live demo rak 3D).`;
   }
   if (q.includes("stack") || q.includes("skill") || q.includes("bahasa") || q.includes("teknologi") || q.includes("laravel") || q.includes("docker")) {
     return "Tech stack Arsa terbagi tiga: Frontend (React, Next.js, TypeScript, Tailwind CSS), Backend (Laravel, Node.js, SQLite, MySQL, Python), serta Cloud, Container & Networking (AWS, Google Cloud, Huawei Cloud, Docker, dan Cisco Networking).";

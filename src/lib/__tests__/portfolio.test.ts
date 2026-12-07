@@ -26,8 +26,9 @@ describe("Arsa Portfolio Data & Setup", () => {
     expect(TECH_STACK.backend.some((t) => t.name === "Laravel")).toBe(true);
     expect(TECH_STACK.cloud).toHaveLength(5);
     expect(TECH_STACK.cloud.some((t) => t.name === "Docker")).toBe(true);
-    expect(PROJECTS).toHaveLength(4);
+    expect(PROJECTS).toHaveLength(5);
     expect(PROJECTS.some((p) => p.id === "desa-wisata-karangtalun" && p.liveUrl === "/demos/karangtalun/index.html")).toBe(true);
+    expect(PROJECTS.some((p) => p.id === "lizui-fashion" && p.liveUrl === "/demos/lizui-fashion/index.html")).toBe(true);
     expect(PORTFOLIO_PROFILE.fullName).toBe("Muhammad Arsa Faturrahman Saleh");
     expect(PORTFOLIO_PROFILE.devtoUrl).toBe("https://dev.to/lizui");
     expect(PORTFOLIO_PROFILE.nextworkLibraryUrl).toBe("https://nextwork.ai/portfolio/muhammad-arsa/library");
